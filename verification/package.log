@@ -1,0 +1,3 @@
+PASS: 23 package digests and source metadata
+PASS: exact finite replay matches verify.log
+PASS: 5 recorded standard-axiom reports for ParityPlanarity (no Lean process run)

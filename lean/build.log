@@ -1,9 +1,16 @@
-Acquired shared sprint Lean lock.
-Lean (version 4.37.0-rc2, arm64-apple-darwin24.6.0, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)
-$ lean -j1 -DwarningAsError=true ParityPlanarity.lean
+Cold source replay: Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474.
+The dependency libraries were provisioned before both commands.
+
+SHA256 ParityPlanarity.lean  0895cd745e566433dc45efa20e53fc06d03cb25d8ad75ed8372fe72137095aac
+SHA256 Probe.lean  f21f68f17fd1e7bd79356d2b5b3e76021beafc22b0db3b8872fa5619c29e54e7
+
+$ lean -j1 -DwarningAsError=true -o ParityPlanarity.olean ParityPlanarity.lean
+exit=0
+
+$ lean -j1 -DwarningAsError=true Probe.lean
 'ParityPlanarity.trace_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ParityPlanarity.edges_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ParityPlanarity.trace_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ParityPlanarity.oddomorphism_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ParityPlanarity.weak_oddomorphism_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
-exit: 0
+exit=0

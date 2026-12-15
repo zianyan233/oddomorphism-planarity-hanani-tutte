@@ -1,0 +1,25 @@
+{
+  "title": "Why weak oddomorphisms preserve planarity: A proof by transporting crossing parities",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-15",
+  "status": "preprint",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "problemSources": [
+    {
+      "label": "LICS 2026 · Neuen and Seppelt, §7, p. 75:24, request for a graph-theoretic proof of Lemma 2.7(a)",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol380-lics2026/LIPIcs.LICS.2026.75/LIPIcs.LICS.2026.75.pdf#page=24"
+    }
+  ],
+  "abstract": "A weak oddomorphism from a finite planar graph has a planar target. Grouping vertices into consecutive fibres in convex drawings preserves the crossing parity of every lift of an independent edge pair. The local incidence conditions then transfer a solution of the strong Hanani–Tutte switch system. This is an alternative proof of a known theorem, not a solution to the one-vortex question.",
+  "verification": "Lean 4.33.1 checks the finite crossing-switch transfer and restriction to a witness subgraph. Five axiom reports use only standard axioms. The equivalence of the switch equations with drawing planarity is a cited theorem, not re-formalized. The Python replay checks 288 systems and 36,576 lift pairs.",
+  "aiDisclosure": "AI tools assisted with the mathematics, writing, formalization and internal checks. This preprint has not undergone external peer review.",
+  "github": "https://github.com/zianyan233/oddomorphism-planarity-hanani-tutte"
+}

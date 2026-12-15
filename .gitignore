@@ -1,10 +1,10 @@
-.codex-tasks/
 .DS_Store
 __pycache__/
 *.pyc
 lean/.lake/
 *.olean
 *.ilean
-*.aux
-*.out
-dist/
+paper/*.aux
+paper/*.out
+paper/*.log
+paper/missfont.log

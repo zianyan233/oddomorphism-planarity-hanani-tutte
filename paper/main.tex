@@ -1,25 +1,30 @@
 \documentclass[11pt]{article}
 % Omit pdfTeX's temporary-output-path-dependent trailer identifier.
 \pdftrailerid{}
+\pdfinfoomitdate=1
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{lmodern}
 \usepackage[letterpaper,margin=1.1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage[hidelinks]{hyperref}
+\usepackage[hidelinks,pdfauthor={Yuanhongde Wang},
+  pdftitle={Why weak oddomorphisms preserve planarity: A proof by transporting crossing parities}]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\F}{\mathbb F_2}
 \newcommand{\iso}{\mathrel{\perp}}
 \title{Why weak oddomorphisms preserve planarity\\[.25em]
 \large A proof by transporting crossing parities}
-\author{Lane 41 research note}
+\author{Yuanhongde Wang}
 \date{15 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We give the graph-theoretic proof of Lemma~2.7(a) requested by Neuen
+We give a graph-theoretic proof of Lemma~2.7(a) requested by Neuen
 and Seppelt in the conclusion of their LICS 2026 paper. Order the
 source vertices in consecutive fibres and draw both graphs on convex
-point sets. An oddomorphism then maps each independent target edge pair
-to an odd number of source pairs of the same crossing parity. The local
+point sets. Each independent target edge pair then has an odd number
+of preimage pairs with the same crossing parity. The local
 incidence condition lets us aggregate source edge--vertex switches into
 a solution of the target Hanani--Tutte system.
 \end{abstract}
@@ -41,10 +46,12 @@ The first holds for every target edge incident with $\phi(x)$, with the
 \emph{same} $w_x$ for all of them. If there are no such edges, the first
 condition is vacuous; the second still holds for any oddomorphism.
 A weak oddomorphism has an oddomorphism as its restriction to
-some subgraph, not necessarily induced.
+some subgraph, not necessarily induced. The planarity implication is
+already known by Roberson's proof via quantum isomorphisms~\cite[Lemma~8.2]{rob}.
+Our contribution is an alternative proof.
 
 We use the classical algebraic formulation of the strong Hanani--Tutte
-theorem, Schaefer's system $P_1(D)$~\cite[pp.~380--381]{sch}.
+theorem, Schaefer's system $P_1(D)$~\cite[Lemma~3.3, pp.~380--381]{sch}.
 For any fixed drawing $D$ of a graph $H$, set $c_D(i,j)$ to the crossing
 parity of each independent pair. Then $H$ is planar if and only if there
 are $s(x,j)\in\F$ for nonincident vertex--edge pairs with
@@ -104,6 +111,8 @@ contributes
    &=\sum_{v\in e}t(v,f).
  \end{aligned}
 \]
+For $v\in e$, each $s(x,j)$ in \eqref{eq:transfer} is defined, since
+$v\notin f$ and hence $x\notin j$.
 The last equality is \eqref{eq:local}; the second half contributes
 $\sum_{v\in f}t(v,e)$ by the same computation with the two edges
 exchanged. These are precisely the terms required by
@@ -143,16 +152,28 @@ each target vertex. Both sources are planar.
 The Lean companion checks the universal transfer using the finite
 crossing-switch predicate, including consecutive vertex fibres,
 unordered edge images, the local-to-global edge count and restriction
-to a witnessing edge subgraph. The classical equivalence between drawing
+to a witnessing edge subgraph. For a witness omitting some vertices,
+keep them as isolates with algebraic weight zero and the original
+vertex map. This preserves both parity equations; we do not need
+the enlarged map itself to be an oddomorphism under the literal
+convention for isolated target vertices. The classical equivalence between drawing
 planarity and the crossing-switch system is cited in the paper,
 not re-formalized. The result answers the request for an alternative
 proof; it does not decide the neighboring one-vortex question.
+
+\paragraph{Disclosure.} AI assisted with the proof, writing, formalization
+and verification. This independent preprint has not undergone external
+peer review.
 
 \begin{thebibliography}{9}
 \bibitem{ns} Daniel Neuen and Tim Seppelt.
 \emph{Distinguishing Graphs by Counting Homomorphisms from Sparse Graphs}.
 LICS 2026, LIPIcs 380, Art.~75, 75:1--75:29.
 \href{https://doi.org/10.4230/LIPIcs.LICS.2026.75}{doi:10.4230/LIPIcs.LICS.2026.75}.
+
+\bibitem{rob} David E. Roberson.
+\emph{Oddomorphisms and homomorphism indistinguishability over graphs of bounded degree}.
+\href{https://arxiv.org/abs/2206.10321v1}{arXiv:2206.10321v1}.
 
 \bibitem{sch} Marcus Schaefer.
 \emph{Toward a Theory of Planarity: Hanani--Tutte and Planarity Variants}.

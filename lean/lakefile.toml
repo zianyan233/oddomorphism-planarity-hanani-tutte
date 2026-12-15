@@ -1,12 +1,12 @@
-name = "ParityPlanarity"
-version = "0.1.0"
+name = "parity_planarity"
+version = "1.0.0"
+leanOptions = { warningAsError = true }
 defaultTargets = ["ParityPlanarity"]
 
 [[require]]
 name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "1bbe1d46266bdb340f31dad798f2c8b0dcefcaae"
+scope = "leanprover-community"
+rev = "v4.33.1"
 
 [[lean_lib]]
 name = "ParityPlanarity"
-leanOptions = { warningAsError = true }

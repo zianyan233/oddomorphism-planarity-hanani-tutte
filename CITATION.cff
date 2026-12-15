@@ -1,10 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this research note or its verification artifacts, please cite it."
 type: software
-title: "Why weak oddomorphisms preserve planarity: a proof by transporting crossing parities"
+title: "Why weak oddomorphisms preserve planarity: A proof by transporting crossing parities"
 authors:
-  - name: "Lane 41 research note"
-version: 0.1.0
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+version: "1.0.0"
 date-released: 2026-12-15
 license: MIT
 references:

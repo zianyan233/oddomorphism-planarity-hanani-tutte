@@ -1,25 +1,46 @@
-# Why weak oddomorphisms preserve planarity
+# Why weak oddomorphisms preserve planarity: A proof by transporting crossing parities
 
-An independent research note answering the request in §7 of Neuen and Seppelt's [LICS 2026 paper](https://doi.org/10.4230/LIPIcs.LICS.2026.75) for a graph-theoretic proof of Lemma 2.7(a). The planarity theorem itself was already known; this is an alternative proof based on crossing switches, without quantum isomorphism.
+**Yuanhongde Wang** · Independent preprint · 15 December 2026
 
-Put each vertex fibre in a consecutive block in a convex drawing of the source. Every pair of independent target edges lifts to an odd number of source pairs with the same crossing parity. Oddomorphism incidence parities then transfer the source Hanani–Tutte switch solution to the target.
+[Paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Problem source](TARGET.md) · [Internal review](REVIEW.md)
 
-| Artifact | Contents |
-| --- | --- |
-| [TARGET.md](TARGET.md) | Exact published request and scope |
-| [Paper (PDF)](paper/main.pdf) · [TeX](paper/main.tex) | Full mathematical proof |
-| [Review](REVIEW.md) | Assumptions, adversarial checks and boundaries |
-| [Lean 4 / Mathlib](lean/ParityPlanarity.lean) · [Build log](lean/build.log) | Universal crossing-switch transfer and subgraph restriction |
-| [Exact verifier](verification/check.py) · [Replay log](verify.log) | Independent finite checks and failed-hypothesis witnesses |
+The graph-theoretic proof requested by [Neuen and Seppelt, LICS 2026, §7](https://drops.dagstuhl.de/storage/00lipics/lipics-vol380-lics2026/LIPIcs.LICS.2026.75/LIPIcs.LICS.2026.75.pdf#page=24) uses the classical
+strong Hanani–Tutte theorem. The planarity implication was known from
+[Roberson's quantum-isomorphism proof](https://arxiv.org/pdf/2206.10321v1#page=39).
+The separate one-vortex question remains outside this result.
 
-## Reproduce
+**Proof idea.** Place the vertices above each target vertex together in
+one consecutive block in a convex drawing. Each pair of independent
+target edges lifts to an odd number of edge pairs with the same crossing
+parity. The local oddomorphism conditions give exactly the coefficients
+needed to add up the source switches and obtain target switches.
+
+## Verification
+
+Lean 4.33.1 checks the finite crossing-switch transfer and restriction to a witness subgraph. Five axiom reports use only standard axioms. The equivalence of the switch equations with drawing planarity is a cited theorem, not re-formalized. The Python replay checks 288 systems and 36,576 lift pairs.
+
+- [Lean proof](lean/ParityPlanarity.lean), [axiom probes](lean/Probe.lean), [recorded output](lean/build.log)
+- [Exact Python checks](verification/check.py), [replay output](verify.log)
+- [Verification scope](STATUS.md), [citation](CITATION.cff), [license](LICENSE)
+
+From the repository root, check the distributed files and repeat the exact
+finite tests with Python 3.10 or newer:
 
 ```sh
-python3 -I verification/check.py
-./lean/check.sh
-./paper/build.sh
+python3 -I -B verification/audit.py
 ```
 
-The Lean script uses the pinned Mathlib revision and the shared sprint build lock. On a cold checkout, run `(cd lean && python3 with-lock.py lake exe cache get)` before replay, or provide `MATHLIB_CHECKOUT` pointing at an already built checkout of the pinned commit. The build does not need any untracked source files. To regenerate the PDF, put `pdflatex` on `PATH`.
+This checks the saved Lean evidence without running Lean. For an independent
+Lean replay, install Elan and Git, then run:
 
-The Lean planarity predicate is solvability of the finite crossing-switch equations for any convex order. The standard equivalence with drawing planarity (strong Hanani–Tutte in Schaefer's switch formulation) is cited in the paper, not formalized in the Lean project. The Python checks are regression evidence, not a substitute for the universal argument. The neighboring one-vortex question is not answered here.
+```sh
+(cd lean && lake exe cache get)
+sh lean/check.sh
+```
+
+The cache command is optional with the pinned dependencies already built.
+To typeset the manuscript separately with pdfLaTeX, AMS packages, Latin
+Modern and hyperref, run `sh paper/build.sh`. Check the distributed files
+before rebuilding: a different TeX installation can change PDF bytes.
+
+AI tools assisted with the mathematics, writing, formalization and internal checks. This preprint has not undergone external peer review.

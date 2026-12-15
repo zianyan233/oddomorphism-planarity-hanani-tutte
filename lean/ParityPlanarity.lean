@@ -1,6 +1,14 @@
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.SplitIfs
+import Mathlib.Tactic.Tauto
+import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 open Finset
 open scoped BigOperators
@@ -131,12 +139,12 @@ theorem edges_odd (o : IsOdd p) (e : E) : (↑(ef p e).card : 𝔽) = 1 := by
         if v = b then 1 else 0 := by
     have aux (x : U) (hx : x ∈ vf p v) : p.v x = v := by simpa [vf] using hx
     by_cases h : v = b
-    · rw [ite_eq_left h]
+    · rw [if_pos h]
       calc
         _ = ∑ x ∈ vf p v, o.w x := by
           exact Finset.sum_congr rfl (fun x hx => by simp [aux x hx, h])
         _ = 1 := o.vertex v
-    · rw [ite_eq_right h]
+    · rw [if_neg h]
       exact Finset.sum_eq_zero (fun x hx => by simp [aux x hx, h])
   calc
     _ = ∑ i ∈ ef p e, (1 : 𝔽) := by simp
@@ -271,11 +279,5 @@ theorem weak_oddomorphism_preserves {J : Type*} [Fintype J]
     (hL : ∀ i, H.left i = F.left (incl i)) (hR : ∀ i, H.right i = F.right (incl i))
     (witness : Hom H G) (o : IsOdd witness) (hF : F.SwitchPlanar) : G.SwitchPlanar :=
   oddomorphism_preserves witness o (edge_subgraph_preserves H incl hL hR hF)
-
-#print axioms trace_sum
-#print axioms edges_odd
-#print axioms trace_delta
-#print axioms oddomorphism_preserves
-#print axioms weak_oddomorphism_preserves
 
 end ParityPlanarity

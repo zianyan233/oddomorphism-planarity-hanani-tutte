@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this research note or its verification artifacts, please cite it."
+type: software
+title: "Why weak oddomorphisms preserve planarity: a proof by transporting crossing parities"
+authors:
+  - name: "Lane 41 research note"
+version: 0.1.0
+date-released: 2026-12-15
+license: MIT
+references:
+  - type: conference-paper
+    title: "Distinguishing Graphs by Counting Homomorphisms from Sparse Graphs"
+    authors:
+      - family-names: Neuen
+        given-names: Daniel
+      - family-names: Seppelt
+        given-names: Tim
+    year: 2026
+    doi: 10.4230/LIPIcs.LICS.2026.75

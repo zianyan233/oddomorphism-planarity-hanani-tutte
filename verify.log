@@ -1,0 +1,8 @@
+$ python3 -I verification/check.py
+PASS: weak witness, mixed local parities, isolated target vertex; 240 exact systems, 35280 lift-pair checks
+PASS: connected subdivided K4, odd paths; 48 exact systems, 1296 lift-pair checks
+PASS: hexagonal-prism cover of K3,3 is locally odd but fails vertex-fiber parity
+PASS: disjoint-edge lift of K3,3 has both global fiber counts odd but fails local incidence parity
+PASS: K5 all-row obstruction at every vertex order
+PASS: K3,3 all-row obstruction at every vertex order
+exit: 0

@@ -1,0 +1,10 @@
+.codex-tasks/
+.DS_Store
+__pycache__/
+*.pyc
+lean/.lake/
+*.olean
+*.ilean
+*.aux
+*.out
+dist/

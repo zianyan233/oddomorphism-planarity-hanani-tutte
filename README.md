@@ -1,5 +1,7 @@
 # Why weak oddomorphisms preserve planarity: A proof by transporting crossing parities
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25554562.svg)](https://doi.org/10.5281/zenodo.25554562)
+
 **Yuanhongde Wang** · Independent preprint · 15 December 2026
 
 [Paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Problem source](TARGET.md) · [Internal review](REVIEW.md)
